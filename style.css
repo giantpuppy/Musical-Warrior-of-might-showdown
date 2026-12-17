@@ -36,7 +36,7 @@ meter{display:none}
 .name{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:row-reverse}
 .name span{writing-mode:vertical-rl;white-space:nowrap;font:normal min(var(--sz),var(--fit)) /1.25 brush,serif;letter-spacing:.07em}
 .name small{font:italic 20px Georgia,serif}
-.chosen{background:var(--ink);color:var(--paper)}
+
 .chosen:after,.pardoned:after{content:'晋级';position:absolute;right:9%;bottom:10%;font:26px/1 brush,serif;color:#c9382d;border:3px double;padding:5px 3px;transform:rotate(-13deg);animation:stamp .25s ease-out both}
 @keyframes stamp{from{opacity:0;transform:scale(2) rotate(-25deg)}}
 footer{border-top:var(--rule);padding-top:8px;font-size:14px}
@@ -54,7 +54,7 @@ footer span{color:#625d55;font:italic 14px Georgia,serif}
 canvas{display:block;width:100%;height:auto}
 .line{font-size:16px}
 .line input{min-width:0;flex:1;border-bottom:1px solid;padding:10px 4px}
-.result .action{width:100%}
+.result .action{width:100%;font:normal 18px/1.4 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 .status{text-align:center;font-size:14px;color:var(--red)}
 dialog{background:var(--paper);border:var(--rule);width:min(90%,440px);text-align:center}
 dialog img{width:100%}
@@ -78,7 +78,7 @@ main[data-stage="八强"]{--paper:#aaa9a2}
 main[data-stage="半决赛"]{--paper:#d2cfc6}
 main[data-stage="决赛"]{--paper:#f4f1e8}
 footer span{color:inherit}
-.choice.chosen{background:#090908;color:#fffaf0;box-shadow:inset 0 0 0 1px #fff6}
+.choice.chosen{background:transparent;color:#fffaf0;--paper:#090908}
 .chosen:after{color:#fc5141}
 .pardoned:after{color:#a5241c;background:#f4f1e8}
 .catalog{padding:22px 14px}
@@ -92,3 +92,25 @@ footer span{color:inherit}
 .item:active{background:#e0dbce}
 .home{gap:clamp(6px,1.2vh,12px)}
 @media(max-height:690px){.home{gap:5px}.home h1{font-size:34px}.editions button{min-height:34px}}
+:root{--top:max(16px,env(safe-area-inset-top,0px))}
+:root[data-host="xhs"]{--top:max(var(--host-top,96px),env(safe-area-inset-top,0px))}
+main section,main .catalog{padding-top:var(--top)}
+main section{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+main[data-stage] .choice{padding-block:clamp(10px,2.4vh,22px);gap:clamp(10px,2vh,18px);min-width:0}
+main[data-stage] .choice svg{height:min(18vw,9vh,80px);width:min(18vw,9vh,80px)}
+@supports (height:1cqh){
+  .name{container-type:size;align-self:stretch;min-height:0}
+  .name span{font-size:min(var(--sz),calc(100cqh / var(--units)))}
+}
+main[data-pick]::before{content:"";position:absolute;inset:0 50% 0 0;background:#090908;pointer-events:none;z-index:-1}
+main[data-pick="right"]::before{inset:0 0 0 50%}
+main[data-pick] header,main[data-pick] footer{color:white;mix-blend-mode:difference;border-color:currentColor}
+main[data-pick] .progress{position:relative;background:#ed6357}
+@media(max-height:650px){
+  main[data-stage] .duel{margin:6px 0}
+  main[data-stage] header{padding-bottom:5px}
+  main[data-stage] .choice{padding-block:8px;gap:9px}
+  main[data-stage] .choice svg{width:46px;height:46px}
+  main[data-stage] footer{padding-top:3px}
+  main .result{gap:7px}
+}

@@ -46,13 +46,14 @@ function entry(i){
   const count=i===0?8:title.includes("rep.")?6:title.length;
   const size=count===1?64:count===2?52:count<=4?40:count<=6?34:28;
   const words=i===0?'<span>一九三九年</span><span>十一月十八日晚上</span>':'<span>'+title.replace(' rep.','<small> rep.</small>')+'</span>';
-  return '<button class="choice" data-id="'+i+'"><b class="no">'+no+'</b>'+StageIcons.markup(songs[i].icon)+'<div class="name" style="--sz:'+size+'px;--fit:calc((100dvh - 240px) / '+(count*1.16)+')">'+words+'</div></button>';
+  return '<button class="choice" data-id="'+i+'"><b class="no">'+no+'</b>'+StageIcons.markup(songs[i].icon)+'<div class="name" style="--units:'+(count*1.14)+';--sz:'+size+'px;--fit:calc((100dvh - var(--top) - 230px) / '+(count*1.16)+')">'+words+'</div></button>';
 }
 function choose(button){
   if(busy)return;
   busy=true;
   const i=Number(button.dataset.id);
   const special=game.picks.length===total-16;
+  if(!special)page.dataset.pick=button.previousElementSibling?'right':'left';
   button.classList.add(special?'pardoned':'chosen');
   if(!special&&!reduced.matches)StageIcons.play(button.querySelector('svg'),songs[i].icon);
   game.picks.push(i);save();
@@ -60,6 +61,7 @@ function choose(button){
 }
 function undo(){if(!busy&&game.picks.length){game.picks.pop();save();render()}}
 function render(){
+  delete page.dataset.pick;
   window.scrollTo(0,0);
   const state=simulate(game,songs.length),{stage,step,options,bye}=state;
   if(step===total){page.removeAttribute('data-stage');return result(state)}
