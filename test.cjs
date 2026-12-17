@@ -80,3 +80,12 @@ async function checkUserSave(){
   console.log('Save gesture, denial, duplicate click & retry OK');
 }
 checkUserSave().catch(e=>{console.error(e);process.exitCode=1});
+
+const layout={window:{addEventListener(){}}};
+vm.runInNewContext(fs.readFileSync('app/insets.js','utf8'),layout);
+const rect=bottom=>({width:90,height:32,bottom});
+assert.equal(layout.topInset({safeArea:{top:40},menuButtons:{capsule:rect(78.2)}}),91);
+assert.equal(layout.topInset({safeArea:{top:48},menuButtons:{me:rect(85),back:rect(81)}}),97);
+assert.equal(layout.topInset({menuButtons:{capsule:null}}),96);
+assert.equal(layout.topInset({safeArea:{top:59}}),115);
+console.log('Capsule, legacy buttons and inset fallback OK');

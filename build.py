@@ -9,9 +9,10 @@ files = {p.relative_to(src).as_posix():p.read_bytes() for p in src.rglob('*') if
 license_note = b'/*\n' + b'\n'.join(files.pop('assets/'+s+'.txt') for s in ('MIT','OFL')) + b'\n*/\n'
 files['kubai.js'] = license_note + files['kubai.js']
 html = files['index.html'].decode()
+files['index.html'] = html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-host="xhs">').encode()
 for name in re.findall(r'(?:src|href)="\./([^"]+)"',html):
     assert name in files
-archive = out/'Warrior-Showdown-0.2.2.zip'
+archive = out/'Warrior-Showdown-0.2.3.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
     for name,data in sorted(files.items()):
         z.writestr(name,data)
