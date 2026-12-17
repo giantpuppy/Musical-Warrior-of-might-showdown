@@ -1,17 +1,17 @@
 // A shuffled draw and chronological choices are the entire saved game.
-function draw(){
-  const order=Array.from({length:29},(_,i)=>i);
-  for(let i=28;i>0;i--){
+function draw(count){
+  const order=Array.from({length:count},(_,i)=>i);
+  for(let i=count-1;i>0;i--){
     let j=Math.floor(Math.random()*(i+1));
     [order[i],order[j]]=[order[j],order[i]];
   }
   return {order,picks:[]};
 }
-function simulate({order,picks}){
-  if(!Array.isArray(order)||order.length!==29||new Set(order).size!==29||
-     !order.every(i=>Number.isInteger(i)&&i>=0&&i<29)||!Array.isArray(picks)||picks.length>30)throw Error('存档无效');
-  let pool=order.slice(0,28), step=0;
-  const bye=order[28], lost=[], log=[];
+function simulate({order,picks},count){
+  if(!Array.isArray(order)||![29,30].includes(count)||order.length!==count||new Set(order).size!==count||
+     !order.every(i=>Number.isInteger(i)&&i>=0&&i<count)||!Array.isArray(picks)||picks.length>count+1)throw Error('存档无效');
+  let pool=order.slice(0,count-count%2), step=0;
+  const bye=count===29?order[28]:null, lost=[], log=[];
   let pardon;
   function pick(options){
     const chosen=picks[step++];
@@ -33,7 +33,7 @@ function simulate({order,picks}){
       if(step===picks.length)return {stage:'特赦',options,step,bye};
       pardon=pick(options);
       // Separate the bye and pardoned entry, and avoid an immediate rematch.
-      next.splice(1,0,bye);
+      if(bye!==null)next.splice(1,0,bye);
       next.splice(next[14]===log.find(g=>g.lose===pardon).win?3:15,0,pardon);
     }
     pool=next;
