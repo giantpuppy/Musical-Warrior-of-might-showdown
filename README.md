@@ -1,6 +1,6 @@
 # 雌雄 · 歌曲二选一
 
-WARRIOR OF MIGHT — Showdown。剧迷制作的离线 H5 双版本 v0.2.0，适配小红书小工具。
+WARRIOR OF MIGHT — Showdown。剧迷制作的离线 H5 双版本 v0.2.1，适配小红书小工具。
 
 ## 预览和打包
 
@@ -18,6 +18,7 @@ WARRIOR OF MIGHT — Showdown。剧迷制作的离线 H5 双版本 v0.2.0，适�
 - app/songs.js 以 catalog 固定图标索引，orders 分别映射两轮曲号，歌词来自一轮剧本，M09 rep. 暂取 M07 后段，待二轮歌词核对。更新曲目需同步图标顺序、字体字集和长标题换行。
 - app/game.js 管理抽签和进度回放。app/app.js 管理交互。app/card.js 绘制号外并调用保存接口。
 - 字号最低 12px，辅助信息 14px，正文 16px，竖排曲名按长度 28–64px 并适配屏高。M01 从右往左双列排印。
+- app/stage-icons.js 为 12 首曲目绘制定制 SVG，动态对决、图标表和冠军卡共用同一组图标。
 - Kubai Icons 线性图标与动画取自 https://github.com/kubai087/kubai-icons 的 icons-line、line.js 及 line-motion.js，离线整合于 app/kubai.js，见 assets/MIT.txt。马善政毛笔楷书来自 google/fonts，子集见 assets/brush.woff 与 OFL.txt。
 - 参考 giantpuppy/sondheim-showdown。海报与唱词归各权利人所有，项目未包含完整剧本。对外推广前请确认素材使用许可。
 

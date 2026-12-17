@@ -1,7 +1,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const ctx={window:{}};
-for(const name of ['songs','kubai','game'])vm.runInNewContext(fs.readFileSync('app/'+name+'.js','utf8'),ctx);
-const {draw,simulate,window:{Kubai}}=ctx;
+for(const name of ['songs','kubai','stage-icons','game'])vm.runInNewContext(fs.readFileSync('app/'+name+'.js','utf8'),ctx);
+const {draw,simulate}=ctx;
+ctx.Kubai=ctx.window.Kubai;
+const Kubai=vm.runInNewContext('StageIcons',ctx);
+assert.equal(ctx.editionSongs(1)[27].title,'判决与特赦');
+assert.equal(ctx.editionSongs(2)[26].title,'特赦');
+for(const [song,icon] of Object.entries({'那天':'raven','拳头':'clenched-fist','吾往矣':'draw-sword','飞蛾扑火':'moth-flame','旅程':'twin-stars'})){
+ for(const v of [1,2])assert.equal(Kubai.name(ctx.editionSongs(v).find(s=>s.title===song).icon),icon);
+}
 assert.equal(vm.runInNewContext('catalog.length',ctx),31);
 for(let i=0;i<31;i++){
   assert.match(Kubai.still(i),/<path/);
@@ -14,7 +21,7 @@ assert.equal(new Set(songs.map(s=>s.icon)).size,n);
 assert.equal(songs[22].title,'告众人书');
 assert.equal(songs[8].title,v===1?'那天':'什么情况 rep.');
 assert.equal(songs[15].title,v===1?'人山人海':'罪');
-assert.equal(songs[26].title,v===1?'这个人':'判决和特赦');
+assert.equal(songs[26].title,v===1?'这个人':'特赦');
 for(let k=0;k<1000;k++){
  const game=draw(n),pool=new Set(),losers=new Set();
  for(let s=0;s<n+1;s++){
