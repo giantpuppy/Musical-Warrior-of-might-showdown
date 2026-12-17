@@ -1,6 +1,6 @@
 # 雌雄 · 歌曲二选一
 
-WARRIOR OF MIGHT — Showdown。剧迷制作的离线 H5 双版本 v0.2.1，适配小红书小工具。
+WARRIOR OF MIGHT — Showdown。剧迷制作的离线 H5 双版本 v0.2.2，适配小红书小工具。
 
 ## 预览和打包
 

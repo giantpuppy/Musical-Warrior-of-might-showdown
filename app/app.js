@@ -87,7 +87,29 @@ async function result(state){
     const paint=await prepareCard(state,canvas);
     input.oninput=()=>{paint(input.value);status.textContent=''};
     input.oninput();btn.disabled=false;
-    btn.onclick=async()=>{btn.disabled=true;try{await saveCard(canvas,status)}finally{btn.disabled=false}};
+    btn.addEventListener('click', async function(event){
+      if(!event.isTrusted || btn.disabled)return;
+      btn.disabled=true;
+      status.textContent='';
+      try{
+        const dataUrl=canvas.toDataURL('image/png');
+        if(window.xhs?.miniTool?.saveImageToPhotosAlbum){
+          await window.xhs.miniTool.saveImageToPhotosAlbum({filePath:dataUrl});
+          status.textContent='已保存至相册';
+        }else if(!window.xhs && 'download' in document.createElement('a')){
+          const a=document.createElement('a');
+          a.download='雌雄-号外.png';
+          a.href=dataUrl;
+          document.body.append(a);
+          a.click();
+          a.remove();
+        }else previewCard(dataUrl);
+      }catch{
+        status.textContent='保存未完成，请检查相册权限或点击「查看大图」';
+      }finally{
+        btn.disabled=false;
+      }
+    });
   }catch(e){status.textContent='生成失败，请重新加载';console.error(e)}
 }
 function routePage(){if(location.hash==='#icons')gallery();else home()}

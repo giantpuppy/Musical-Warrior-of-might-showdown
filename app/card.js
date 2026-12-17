@@ -65,23 +65,6 @@ async function prepareCard(game,canvas){
     c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(0,0,1080,1440);
   };
 }
-async function saveCard(canvas,status){
-  const data=canvas.toDataURL('image/png'),api=window.xhs?.miniTool;
-  status.textContent='';
-  try{
-    if(api?.saveImageToPhotosAlbum){
-      let filePath=data;
-      if(api.writeTempFile){
-        try{filePath=(await api.writeTempFile({data})).filePath||data}catch{}
-      }
-      await api.saveImageToPhotosAlbum({filePath});
-      status.textContent='已保存至相册';
-    }else if(!window.xhs && 'download' in document.createElement('a')){
-      const a=document.createElement('a');
-      a.download='雌雄-号外.png';a.href=data;document.body.append(a);a.click();a.remove();
-    }else previewCard(data);
-  }catch{status.textContent='保存未完成，请检查相册权限';previewCard(data)}
-}
 function previewCard(data){
   const d=document.createElement('dialog');
   d.innerHTML='<img alt="雌雄号外"><button>长按图片保存 · 关闭</button>';

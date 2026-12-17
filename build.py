@@ -11,7 +11,7 @@ files['kubai.js'] = license_note + files['kubai.js']
 html = files['index.html'].decode()
 for name in re.findall(r'(?:src|href)="\./([^"]+)"',html):
     assert name in files
-archive = out/'Warrior-Showdown-0.2.1.zip'
+archive = out/'Warrior-Showdown-0.2.2.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
     for name,data in sorted(files.items()):
         z.writestr(name,data)

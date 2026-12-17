@@ -47,3 +47,36 @@ for(let k=0;k<1000;k++){
 }
 }
 console.log('31 icons, 2000 tournaments OK');
+
+async function checkUserSave(){
+  const handlers={},nodes={};
+  function querySelector(key){
+    return nodes[key]??={addEventListener(type,fn){handlers[type]=fn}};
+  }
+  const calls=[];
+  const page={querySelector};
+  const canvas=querySelector('canvas');
+  canvas.toDataURL=()=> 'data:image/png;base64,AA==';
+  const env={page,document:{querySelector},songs:[{title:'测试'}],home(){},undo(){},
+    prepareCard:async()=>()=>{},window:{xhs:{miniTool:{saveImageToPhotosAlbum(arg){
+      calls.push(arg.filePath);
+      return calls.length===1?Promise.reject(Error('denied')):Promise.resolve();
+    }}}}};
+  const source=fs.readFileSync('app/app.js','utf8');
+  vm.runInNewContext(source.slice(source.indexOf('async function result'),source.indexOf('function routePage')),env);
+  await env.result({champ:0});
+  nodes.input.oninput();
+  await handlers.click({isTrusted:false});
+  assert.equal(calls.length,0);
+  const first=handlers.click({isTrusted:true});
+  assert.equal(calls.length,1);
+  await handlers.click({isTrusted:true});
+  await first;
+  assert.equal(calls.length,1);
+  assert.equal(nodes['.action'].disabled,false);
+  await handlers.click({isTrusted:true});
+  assert.equal(calls.length,2);
+  assert.equal(nodes['.status'].textContent,'已保存至相册');
+  console.log('Save gesture, denial, duplicate click & retry OK');
+}
+checkUserSave().catch(e=>{console.error(e);process.exitCode=1});
