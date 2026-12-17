@@ -17,10 +17,10 @@ function gallery(){
   page.removeAttribute('data-stage');
   const items=[...orders[1]];items.splice(8,0,8);
   const number=(v,i)=>editionSongs(v).find(s=>s.icon===i)?.no||'—';
-  page.innerHTML='<article class="catalog"><header><button id="exit">雌雄</button><em>曲目图标</em><b>31</b></header><p>点击图标重播动效</p><div class="legend"><span>图标</span><span>歌曲 / 枯白组件</span><span>一轮</span><span>二轮</span></div>'+
-    items.map(i=>'<button class="item" data-icon="'+i+'">'+Kubai.markup(i)+'<span>'+catalog[i].title+'<small>'+iconNames[i]+' · '+Kubai.name(i)+'</small></span><b>'+number(1,i)+'</b><b>'+number(2,i)+'</b></button>').join('')+'</article>';
+  page.innerHTML='<article class="catalog"><header><button id="exit">雌雄</button><em>曲目图标</em><b>31</b></header><p>点击图标重播动效 · 同行异名按一轮 / 二轮排列</p><div class="legend"><span>图标</span><span>歌曲 / 图标</span><span>一轮</span><span>二轮</span></div>'+
+    items.map(i=>'<button class="item" data-icon="'+i+'">'+StageIcons.markup(i)+'<span>'+(i===26?'判决与特赦 / 特赦':catalog[i].title)+'<small>'+StageIcons.label(i)+' · '+StageIcons.name(i)+'</small></span><b>'+number(1,i)+'</b><b>'+number(2,i)+'</b></button>').join('')+'</article>';
   page.querySelector('#exit').onclick=()=>{location.hash='';window.scrollTo(0,0)};
-  page.querySelectorAll('.item').forEach(b=>b.onclick=()=>Kubai.play(b.querySelector('svg'),Number(b.dataset.icon)));
+  page.querySelectorAll('.item').forEach(b=>b.onclick=()=>StageIcons.play(b.querySelector('svg'),Number(b.dataset.icon)));
 }
 function save(){
   try{localStorage.setItem(key,JSON.stringify(game))}catch{}
@@ -46,7 +46,7 @@ function entry(i){
   const count=i===0?8:title.includes("rep.")?6:title.length;
   const size=count===1?64:count===2?52:count<=4?40:count<=6?34:28;
   const words=i===0?'<span>一九三九年</span><span>十一月十八日晚上</span>':'<span>'+title.replace(' rep.','<small> rep.</small>')+'</span>';
-  return '<button class="choice" data-id="'+i+'"><b class="no">'+no+'</b>'+Kubai.markup(songs[i].icon)+'<div class="name" style="--sz:'+size+'px;--fit:calc((100dvh - 240px) / '+(count*1.16)+')">'+words+'</div></button>';
+  return '<button class="choice" data-id="'+i+'"><b class="no">'+no+'</b>'+StageIcons.markup(songs[i].icon)+'<div class="name" style="--sz:'+size+'px;--fit:calc((100dvh - 240px) / '+(count*1.16)+')">'+words+'</div></button>';
 }
 function choose(button){
   if(busy)return;
@@ -54,7 +54,7 @@ function choose(button){
   const i=Number(button.dataset.id);
   const special=game.picks.length===total-16;
   button.classList.add(special?'pardoned':'chosen');
-  if(!special&&!reduced.matches)Kubai.play(button.querySelector('svg'),songs[i].icon);
+  if(!special&&!reduced.matches)StageIcons.play(button.querySelector('svg'),songs[i].icon);
   game.picks.push(i);save();
   setTimeout(()=>{busy=false;render()},reduced.matches?100:480);
 }
@@ -70,7 +70,7 @@ function render(){
     '<footer><button id="undo" '+(step?'':'disabled')+'>← 撤销</button><span>'+(edition===1?'一轮':'二轮')+' · Showdown</span><button id="back">首页</button></footer></section>';
   page.querySelectorAll('[data-id]').forEach(b=>{
     b.onclick=()=>choose(b);
-    if(!special&&!reduced.matches)Kubai.play(b.querySelector('svg'),songs[Number(b.dataset.id)].icon);
+    if(!special&&!reduced.matches)StageIcons.play(b.querySelector('svg'),songs[Number(b.dataset.id)].icon);
   });
   document.querySelector('#undo').onclick=undo;
   page.querySelectorAll('header button,#back').forEach(b=>b.onclick=()=>{if(!busy)home()});

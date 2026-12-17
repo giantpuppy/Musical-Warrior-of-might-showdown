@@ -10,7 +10,7 @@ async function prepareCard(game,canvas){
   const {champ,bye,pardon,route}=game;
   const {no,title,lyrics}=songs[champ];
   const [icon]=await Promise.all([
-    picture('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Kubai.still(songs[champ].icon))),
+    picture('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(StageIcons.still(songs[champ].icon))),
     document.fonts.load('80px brush')
   ]);
   const c=canvas.getContext('2d');
