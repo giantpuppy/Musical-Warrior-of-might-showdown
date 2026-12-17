@@ -10,7 +10,7 @@ async function prepareCard(game,canvas){
   const {champ,bye,pardon,route}=game;
   const {no,title,lyrics}=songs[champ];
   const [icon]=await Promise.all([
-    picture('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Kubai.still(champ))),
+    picture('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Kubai.still(songs[champ].icon))),
     document.fonts.load('80px brush')
   ]);
   const c=canvas.getContext('2d');
@@ -32,14 +32,15 @@ async function prepareCard(game,canvas){
     rule(46,8);rule(62);
     print('雌雄 · 号外',168,'108px brush');
     rule(200);rule(209,6);
+    print(edition===1?'一轮':'二轮',150,'bold 36px '+serif,142,'center',red);
     print(no,292,'bold 52px Georgia,serif');
-    c.drawImage(icon,448,335,184,184);
+    c.drawImage(icon,462,318,156,156);
     const fs=Math.min(156,Math.floor(930/title.length));
     if(champ===0){
-      print('一九三九年',629,'90px brush');
-      print('十一月十八日晚上',729,'90px brush');
-    }else print(title,642+fs*.35,fs+'px brush,serif');
-    lyrics.forEach((s,i)=>print(s,812+55*i,'40px '+serif));
+      print('一九三九年',592,'90px brush');
+      print('十一月十八日晚上',692,'90px brush');
+    }else print(title,601+fs*.35,fs+'px brush,serif');
+    lyrics.forEach((s,i)=>print(s,792+72*i,'48px '+serif));
     rule(926,3);
     print('晋级历程',997,'55px brush');
     if(champ===pardon){
